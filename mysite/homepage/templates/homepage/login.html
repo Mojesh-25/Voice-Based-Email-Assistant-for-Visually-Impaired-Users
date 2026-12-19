@@ -1,0 +1,70 @@
+{% extends 'base_layout.html' %}
+
+{% block content %}
+<body style="background-color:#e6f2ff;">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark navbar-expand-lg fixed-top" style="background-color:#007BFF;">
+        <div class="container">
+            <a class="navbar-brand" style="font-size:150%;">
+                VOICE BASED EMAIL FOR THE BLIND
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Section -->
+    <div class="container text-center" style="margin-top:120px; max-width:400px;">
+
+        <h3 style="color:#003366;">Voice Login</h3>
+
+        <!-- Auto Form -->
+        <form action="{% url 'homepage:login' %}" method="POST" id="autoForm">
+            {% csrf_token %}
+
+            <!-- Email -->
+            <input type="email" id="email" name="email"
+                   class="form-control mb-3"
+                   value="{{ email_value|default:'' }}"
+                   placeholder="Email will appear after confirmation"
+                   readonly>
+
+            <!-- Password -->
+            <input type="password" id="password" name="password"
+                   class="form-control mb-3"
+                   value="{{ password_value|default:'' }}"
+                   placeholder="Password will appear after confirmation"
+                   readonly>
+        </form>
+
+        <!-- Status -->
+        <p style="color:#333; margin-top:15px;">
+            Listening... Please follow voice instructions 🎤
+        </p>
+
+        <!-- Error -->
+        {% if error_message %}
+            <div class="alert alert-danger mt-3">
+                {{ error_message }}
+            </div>
+        {% endif %}
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-4" style="background-color:#003366; margin-top:50px;">
+        <div class="container">
+            <p class="text-center text-white m-0 small">© Voice Based Email</p>
+        </div>
+    </footer>
+
+    <!-- AUTO SUBMIT -->
+    <script>
+        window.onload = function() {
+            setTimeout(function() {
+                document.getElementById("autoForm").submit();
+            }, 1500);
+        };
+    </script>
+
+</body>
+{% endblock %}
